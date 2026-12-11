@@ -283,6 +283,14 @@ describe("getRefundEligibility", () => {
         reason: "over-completion-limit",
       });
     });
+
+    it("does not apply to a course with no lessons", () => {
+      const { learner, course } = createLearnerAndCourse({ lessonCount: 0 });
+      buy(learner.id, course.id, PURCHASED_AT);
+      setToday(new Date(2026, 0, 2));
+
+      expect(getRefundEligibility(learner.id, course.id).eligible).toBe(true);
+    });
   });
 
   describe("Team Seat", () => {

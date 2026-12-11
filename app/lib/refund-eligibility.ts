@@ -73,7 +73,7 @@ function isClaimedTeamSeat(purchaseId: number) {
   return claimedSeat !== undefined;
 }
 
-function getLessonIdsForCourse(courseId: number): number[] {
+function getCourseLessonIds(courseId: number): number[] {
   const rows = db
     .select({ id: lessons.id })
     .from(lessons)
@@ -162,7 +162,7 @@ export function getRefundEligibility(
     return { eligible: false, reason: "outside-refund-window" };
   }
 
-  const lessonIds = getLessonIdsForCourse(courseId);
+  const lessonIds = getCourseLessonIds(courseId);
 
   if (getSecondsWatched(userId, lessonIds) >= REFUND_WATCH_LIMIT_SECONDS) {
     return { eligible: false, reason: "over-watch-limit" };
